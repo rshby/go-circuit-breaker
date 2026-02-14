@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"go-circuit-breaker/utils/helper"
 	"os"
 
@@ -17,4 +18,13 @@ func LoadConfig() {
 
 func AppPort() int {
 	return helper.Number[int](os.Getenv("APP_PORT"))
+}
+
+func MidtransEndpoint() string {
+	return os.Getenv("MIDTRANS_ENDPOINT")
+}
+
+func MidtransBasicAuth() string {
+	auth := fmt.Sprintf("Basic %s", os.Getenv("MIDTRANS_BASIC_AUTH"))
+	return auth
 }

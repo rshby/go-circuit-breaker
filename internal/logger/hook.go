@@ -40,8 +40,7 @@ func (l *LogrusHook) Fire(entry *logrus.Entry) error {
 
 	// add log attributes
 	attrs = append(attrs, attribute.String("log.level", entry.Level.String()))
-	attrs = append(attrs, attribute.String("log.file", entry.Caller.File))
-
+	
 	// if level is error
 	if entry.Level <= logrus.ErrorLevel {
 		// add span error
